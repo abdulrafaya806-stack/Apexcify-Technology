@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apexcify Technologies — Landing</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <!-- SINGLE FILE STYLES (dark + neon + 3D feel) -->
+  <style>
+    :root{
+      --bg-1:#05060a;
+      --bg-2:#0d1116;
+      --card:#0f1419;
+      --glass: rgba(255,255,255,0.04);
+      --neon-cyan:#00d4ff;
+      --neon-purple:#a24bff;
+      --muted:#9aa4b2;
+      --accent-grad: linear-gradient(90deg,var(--neon-cyan),var(--neon-purple));
+      --max-width:1240px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; -webkit-font-smoothing:antialiased}
+    body{
+      background:
+        radial-gradient(900px 400px at 10% 10%, rgba(162,75,255,0.03), transparent 6%),
+        radial-gradient(800px 380px at 90% 90%, rgba(0,212,255,0.03), transparent 6%),
+        linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:#e6eef7;
+      line-height:1.5;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+/* page container */
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:18px}
+
+/* ===== header ===== */
+    .header{
+      position:sticky; top:14px; z-index:60;
+      margin:16px; border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+      border:1px solid rgba(255,255,255,0.03);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:12px 18px; box-shadow:0 8px 40px rgba(0,0,0,0.55);
+      backdrop-filter: blur(8px) saturate(120%);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:38px;height:38px;border-radius:10px;object-fit:cover;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .brand .title{font-weight:800;color:var(--neon-cyan);font-size:1.05rem}
+    .brand .sub{font-size:.85rem;color:#fff;margin-top:2px;opacity:0.9}
+
+    nav.main{display:flex;align-items:center;gap:12px}
+    nav.main a{color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:600;transition:all .2s ease}
+    nav.main a:hover{background:rgba(255,255,255,0.02);color:#fff;transform:translateY(-3px)}
+    .btn-cta{padding:8px 14px;border-radius:10px;background:var(--accent-grad);color:#021018;font-weight:800;box-shadow:0 10px 40px rgba(0,212,255,0.08)}
+    .menu-toggle{display:none;background:transparent;border:0;color:var(--muted);font-size:1.25rem}
+
+/* ===== hero ===== */
+    .hero{
+      margin:28px 16px;border-radius:14px;overflow:hidden;padding:48px 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.06)),
+        url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border:1px solid rgba(255,255,255,0.03);box-shadow:0 30px 80px rgba(2,6,23,0.7);
+    }
+    .hero-inner{display:flex;gap:34px;align-items:center;max-width:var(--max-width);margin:0 auto;padding:0 22px;flex-wrap:wrap}
+    .hero-left{flex:1 1 560px;min-width:260px}
+    .hero-right{flex:0 1 420px;min-width:260px;display:flex;justify-content:center}
+
+    .hero-title{font-size:clamp(1.8rem,4.2vw,3.6rem);margin:0;color:#ffffff;line-height:1.02}
+    .hero-title .accent{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+    .hero-sub{margin:14px 0;color:var(--muted);font-size:1.02rem;max-width:56ch}
+
+    .actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:all .22s ease}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+    .btn-primary{background:var(--accent-grad);color:#061217;box-shadow:0 12px 40px rgba(162,75,255,0.08)}
+
+  /* hero right floating 3D card */
+    .hero-card{
+      width:360px;max-width:92%;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.3));
+      border:1px solid rgba(255,255,255,0.03);box-shadow:0 30px 80px rgba(2,6,23,0.75);transform-origin:center center;
+      transition:transform .45s cubic-bezier(.2,.9,.2,1);
+    }
+    .hero-card:hover{transform:translateY(-12px) rotateX(1deg) rotateY(-2deg)}
+    .hero-card h4{margin:0 0 6px}
+    .hero-card p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* subtle floating animation */
+    @keyframes floaty {0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    .floaty{animation:floaty 6s ease-in-out infinite}
+
+/* ===== sections common ===== */
+    .section{margin:32px 16px;padding:26px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .section .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    .section h2{margin:0;font-size:1.25rem}
+    .section h2 span{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* services grid with tilt */
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .service-card{
+      padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+      border:1px solid rgba(0,0,0,0.5);box-shadow:0 12px 40px rgba(2,6,23,0.6);transition:transform .28s ease,box-shadow .28s ease;
+      transform-style:preserve-3d;cursor:pointer;
+    }
+    .service-card .icon{font-size:26px;color:var(--neon-cyan);margin-bottom:12px}
+    .service-card h3{margin:6px 0}
+    .service-card p{color:var(--muted);margin:0}
+
+/* portfolio */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .portfolio-item{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.04));transition:transform .35s ease,box-shadow .35s ease}
+    .portfolio-item img{width:100%;height:220px;object-fit:cover;transition:transform .7s cubic-bezier(.2,.9,.3,1)}
+    .portfolio-overlay{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.85));transform:translateY(50%);transition:transform .32s ease}
+    .portfolio-item:hover img{transform:scale(1.12)}
+    .portfolio-item:hover{transform:translateY(-8px);box-shadow:0 26px 80px rgba(2,6,23,0.7)}
+    .portfolio-item:hover .portfolio-overlay{transform:translateY(0)}
+    .portfolio-overlay h3{margin:0 0 8px}
+    .portfolio-overlay p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* about */
+    .about-inner{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+    .about-image{flex:1 1 420px}
+    .about-text{flex:1 1 420px}
+    .about-text p{color:var(--muted)}
+
+/* testimonials */
+    .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .testimonial-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 36px rgba(2,6,23,0.6);position:relative}
+    .testimonial-card .quote{font-size:40px;color:var(--neon-purple);opacity:.08;position:absolute;top:12px;left:12px}
+    .testimonial-card p{color:var(--muted);margin:0}
+    .client-info{display:flex;gap:12px;align-items:center;margin-top:14px}
+    .client-info img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--neon-cyan)}
+
+/* contact */
+    .contact-inner{display:flex;gap:24px;flex-wrap:wrap}
+    .contact-form{flex:1 1 520px}
+    .contact-info{flex:1 1 340px;color:var(--muted)}
+    .contact-form input,.contact-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.02);color:#e6eef7;outline:none;transition:box-shadow .18s ease,border .18s ease}
+    .contact-form input:focus,.contact-form textarea:focus{box-shadow:0 10px 40px rgba(0,212,255,0.06);border-color:var(--neon-cyan)}
+    .btn-send{background:var(--neon-purple);color:#fff;padding:12px 16px;border-radius:10px;border:0;font-weight:700}
+
+/* footer */
+    .footer{margin:28px 16px;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);text-align:center;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .footer a{color:var(--muted)}
+
+/* responsive */
+    @media (max-width:980px){
+      nav.main{display:none}
+      .menu-toggle{display:inline-block}
+      .hero-inner{padding:0 14px}
+      .hero-card{width:92%}
+    }
+    @media (max-width:560px){
+      .hero-left{order:2}
+      .hero-right{order:1;margin-bottom:12px}
+      .hero-sub{font-size:.98rem}
+    }
+
+/* reveal helper */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+    .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header wrap" role="banner">
+    <div class="brand" style="gap:12px">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=60" alt="logo">
+      <div>
+        <div class="title">Apexcify <span style="color:var(--neon-purple)">Technologies</span></div>
+        <div class="sub" style="font-weight:600;color:var(--muted)">Design · Cloud · AI</div>
+      </div>
+    </div>
+
+    <nav class="main" role="navigation" aria-label="Main Navigation">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <a class="btn-cta" href="#contact">Talk to Us</a>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <div class="hero-left reveal" data-reveal>
+        <h1 class="hero-title">Innovating the Future <span class="accent">with Apexcify</span></h1>
+        <p class="hero-sub">We design and build modern web & mobile products, cloud systems and AI integrations — engineered for performance and growth.</p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Get Started <i class="fas fa-rocket"></i></a>
+          <a class="btn btn-ghost" href="#portfolio">View Work <i class="fas fa-folder-open"></i></a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:.92rem">Trusted by startups & enterprises — NDA friendly • 24/7 support</div>
+      </div>
+
+      <div class="hero-right reveal" data-reveal>
+        <div class="hero-card floaty" id="hero-3d">
+          <h4 style="margin-bottom:8px">Featured project</h4>
+          <p>Logistics realtime dashboard — improved delivery efficiency by <strong style="color:var(--neon-cyan)">42%</strong>.</p>
+
+          <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+            <img src="https://images.unsplash.com/photo-1526378720463-7b8aefb7b2f2?auto=format&fit=crop&w=400&q=60" alt="project" style="width:66px;height:66px;border-radius:10px;object-fit:cover;border:1px solid rgba(255,255,255,0.03)"/>
+            <div>
+              <div style="font-weight:700">LogiDash</div>
+              <div style="color:var(--muted);font-size:.9rem">React · Node · Cloud · AI</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:8px">
+            <span style="background:rgba(0,212,255,0.08);padding:6px 8px;border-radius:8px;color:var(--neon-cyan);font-weight:700">Realtime</span>
+            <span style="background:rgba(162,75,255,0.06);padding:6px 8px;border-radius:8px;color:var(--neon-purple);font-weight:700">Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section wrap reveal" data-reveal>
+    <div class="section-title">
+      <h2>Our <span>Services</span></h2>
+      <div style="color:var(--muted)">We build products that create measurable impact</div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card" data-tilt>
+        <div class="icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Fast, accessible, SEO-friendly websites and web apps.</p>
+      </div>
+
+      <div class="service-card" data-tilt>
+        <div class="icon">📱</div>
+        <h3>Mobile Apps</h3>
+        <p>Native and cross-platform mobile experiences with great UX.</p>
+      </div>
+
+      <div class="service-card" data-tilt>
+        <div class="icon">☁️</div>
+        <h3>Cloud & DevOps</h3>
+        <p>Scalable cloud architectures, monitoring, and CI/CD pipelines.</p>
+      </div>
+
+      <div class="service-card" data-tilt>
+        <div class="icon">🤖</div>
+        <h3>AI & Automation</h3>
+        <p>Machine learning, chatbots and automation to reduce manual work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="section wrap reveal" data-reveal>
+    <div class="section-title">
+      <h2>Our <span>Projects</span></h2>
+      <div style="color:var(--muted)">Selected case studies with measurable outcomes</div>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-item" data-lightbox>
+        <img src="https://images.unsplash.com/photo-1502880203519-9f36de183e5f?auto=format&fit=crop&w=1400&q=80" alt="Website Redesign">
+        <div class="portfolio-overlay">
+          <h3>Website Redesign</h3>
+          <p>Modern UI/UX for a global brand</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-lightbox>
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1400&q=80" alt="E-commerce">
+        <div class="portfolio-overlay">
+          <h3>E-commerce Platform</h3>
+          <p>Scalable online store with payments & analytics</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-lightbox>
+        <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=1400&q=80" alt="Mobile App">
+        <div class="portfolio-overlay">
+          <h3>Mobile App</h3>
+          <p>User-centric mobile experience</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-lightbox>
+        <img src="https://images.unsplash.com/photo-1581091012184-5c7b17f7eaf8?auto=format&fit=crop&w=1400&q=80" alt="AI Chatbot">
+        <div class="portfolio-overlay">
+          <h3>AI Chatbot</h3>
+          <p>Smart assistant for customer support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section wrap reveal" data-reveal>
+    <div class="about-inner">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="about image" style="border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 20px 60px rgba(2,6,23,0.6)">
+      </div>
+      <div class="about-text">
+        <h2>About <span>Us</span></h2>
+        <p>At <strong>Apexcify Technologies</strong> we combine product thinking with engineering excellence. We help teams ship fast, scale securely, and use data to drive decisions.</p>
+        <p>From discovery to launch and iteration, we partner with companies to solve real user problems and deliver measurable results.</p>
+        <div style="margin-top:14px">
+          <a class="btn btn-primary" href="#contact">Work with us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section wrap reveal" data-reveal>
+    <div class="section-title">
+      <h2>What Our <span>Clients Say</span></h2>
+      <div style="color:var(--muted)">Real feedback from partners we've helped grow</div>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="quote">“</div>
+        <p>Apexcify transformed our online presence — intuitive design and excellent performance.</p>
+        <div class="client-info">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="client">
+          <div>
+            <div style="font-weight:700">James Carter</div>
+            <div style="color:var(--muted);font-size:.9rem">CEO, TechWave</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="quote">“</div>
+        <p>The AI features they shipped saved our team dozens of hours each week.</p>
+        <div class="client-info">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="client">
+          <div>
+            <div style="font-weight:700">Sophia Reynolds</div>
+            <div style="color:var(--muted);font-size:.9rem">Marketing Director, BrightFuture</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="quote">“</div>
+        <p>Communication was excellent — deadlines met, quality outstanding.</p>
+        <div class="client-info">
+          <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="client">
+          <div>
+            <div style="font-weight:700">Liam Johnson</div>
+            <div style="color:var(--muted);font-size:.9rem">Founder, InnovateX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section wrap reveal" data-reveal>
+    <div class="section-title">
+      <h2>Contact <span>Us</span></h2>
+      <div style="color:var(--muted)">Let's discuss your idea — no obligations</div>
+    </div>
+
+    <div class="contact-inner">
+      <div class="contact-form">
+        <form onsubmit="event.preventDefault(); alert('Demo: message sent (not actually).')">
+          <div class="form-group"><input type="text" placeholder="Your name" required></div>
+          <div class="form-group"><input type="email" placeholder="Your email" required></div>
+          <div class="form-group"><textarea rows="5" placeholder="Your message" required></textarea></div>
+          <div style="margin-top:8px"><button class="btn-send" type="submit">Send Message</button></div>
+        </form>
+      </div>
+
+      <aside class="contact-info">
+        <h3 style="color:#fff;margin-top:0">Contact Info</h3>
+        <p><strong>Email:</strong> contact@apexcify.com</p>
+        <p><strong>Phone:</strong> +1 234 567 890</p>
+        <p style="color:var(--muted)">Office: 123 Innovation Street, Tech City</p>
+
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <a href="#" style="color:var(--neon-cyan)"><i class="fab fa-twitter"></i></a>
+          <a href="#" style="color:var(--neon-purple)"><i class="fab fa-linkedin"></i></a>
+          <a href="#" style="color:var(--neon-cyan)"><i class="fab fa-github"></i></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer wrap">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center">
+      <div style="min-width:220px">
+        <h4 style="margin:0 0 6px">Apexcify <span style="background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent">Technologies</span></h4>
+        <div style="color:var(--muted);max-width:34ch">Driving innovation with modern web, mobile, cloud and AI solutions.</div>
+      </div>
+
+      <div style="min-width:140px">
+        <h4 style="margin-bottom:8px">Quick Links</h4>
+        <div style="display:flex;flex-direction:column;gap:8px"><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></div>
+      </div>
+
+      <div style="min-width:180px">
+        <h4 style="margin-bottom:8px">Contact</h4>
+        <div style="color:var(--muted)">contact@apexcify.com<br/>+1 234 567 890</div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;color:var(--muted);font-size:.9rem">&copy; 2025 Apexcify Technologies. All rights reserved.</div>
+  </footer>
+
+  <!-- ===== JavaScript: interactions, tilt, reveal, mobile menu, lightbox ===== -->
+  <script>
+    // Mobile popover menu
+    (function(){
+      const toggle = document.getElementById('menu-toggle');
+      let panel = null;
+      toggle.addEventListener('click', () => {
+        if(window.innerWidth > 980) return;
+        if(!panel){
+          panel = document.createElement('div');
+          panel.style.position = 'fixed';
+          panel.style.top = '72px';
+          panel.style.right = '18px';
+          panel.style.width = '260px';
+          panel.style.background = 'linear-gradient(180deg, rgba(10,10,12,0.98), rgba(6,6,8,0.95))';
+          panel.style.border = '1px solid rgba(255,255,255,0.03)';
+          panel.style.borderRadius = '12px';
+          panel.style.padding = '12px';
+          panel.style.boxShadow = '0 30px 80px rgba(2,6,23,0.7)';
+          panel.style.zIndex = 2000;
+          panel.innerHTML = '<nav style="display:flex;flex-direction:column;gap:8px"><a href=\"#home\">Home</a><a href=\"#services\">Services</a><a href=\"#portfolio\">Portfolio</a><a href=\"#about\">About</a><a href=\"#testimonials\">Testimonials</a><a href=\"#contact\">Contact</a></nav>';
+          panel.querySelectorAll('a').forEach(a=>{
+            a.style.color='#cbd5e1'; a.style.padding='10px'; a.style.borderRadius='8px'; a.style.textDecoration='none';
+            a.onmouseenter = ()=> a.style.background='rgba(255,255,255,0.02)'; a.onmouseleave = ()=> a.style.background='transparent';
+            a.addEventListener('click', ()=> panel.style.display='none');
+          });
+          document.body.appendChild(panel);
+        }
+        panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+      });
+
+      window.addEventListener('resize', ()=> { if(panel) panel.style.display='none' });
+    })();
+
+    // Scroll reveal using IntersectionObserver
+    (function(){
+      const revealables = document.querySelectorAll('[data-reveal], .reveal');
+      const obs = new IntersectionObserver((entries, observer)=>{
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.15});
+      revealables.forEach(el => obs.observe(el));
+    })();
+
+    // 3D tilt for elements with data-tilt
+    (function(){
+      const tiltEls = document.querySelectorAll('[data-tilt]');
+      tiltEls.forEach(el => {
+        el.addEventListener('mousemove', (ev) => {
+          const r = el.getBoundingClientRect();
+          const px = (ev.clientX - r.left) / r.width;
+          const py = (ev.clientY - r.top) / r.height;
+          const tiltX = (py - 0.5) * 10; // rotateX
+          const tiltY = (px - 0.5) * -12; // rotateY
+          el.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.015)`;
+        });
+        el.addEventListener('mouseleave', ()=> el.style.transform = 'none');
+      });
+    })();
+
+    // Lightbox for portfolio
+    (function(){
+      const items = document.querySelectorAll('[data-lightbox]');
+      if(!items.length) return;
+      const modal = document.createElement('div');
+      modal.style.cssText = 'position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,15,0.9);z-index:3000;padding:20px';
+      modal.innerHTML = '<div style="max-width:1100px;width:100%;border-radius:12px;overflow:hidden"><img src="" alt="" style="width:100%;height:auto;display:block"></div>';
+      modal.addEventListener('click', ()=> modal.style.display = 'none');
+      document.body.appendChild(modal);
+      items.forEach(it => {
+        it.addEventListener('click', () => {
+          const src = it.querySelector('img')?.src;
+          if(src){ modal.querySelector('img').src = src; modal.style.display = 'flex' }
+        });
+      });
+    })();
+
+    // Smooth scroll for anchor links
+    (function(){
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', function(e){
+          const href = this.getAttribute('href');
+          if(!href || href === '#') return;
+          const el = document.querySelector(href);
+          if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+        });
+      });
+    })();
+
+    // small intro animation fallback
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.reveal').forEach((el, i) => setTimeout(()=> el.classList.add('show'), 120 + i*80));
+    });
+  </script>
+</body>
+</html>
